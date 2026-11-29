@@ -1,8 +1,7 @@
-const Application = require("../models/Application")
+const Application = require("../models/Application");
 const JobDrive = require('../models/JobDrive');
 const StudentProfile = require('../models/StudentProfile');
 const AuditLog = require('../models/AuditLog');
-
 
 const applyForJob = async (req, res) => {
   try {
@@ -26,13 +25,26 @@ const applyForJob = async (req, res) => {
       return res.status(400).json({ message: 'Application deadline has passed' });
     }
 
-    // 3. The Eligibility Engine Core Logic
-    const meetsCgpa = profile.cgpa >= drive.eligibility.minCgpa;
-    const meetsBacklogs = profile.activeBacklogs <= drive.eligibility.maxBacklogs;
-    const meetsBranch = drive.eligibility.allowedBranches.includes(profile.branch);
+    // 3. The Eligibility Engine Core Logic (Detailed & Case-Insensitive)
+    if (profile.cgpa < drive.eligibility.minCgpa) {
+      return res.status(403).json({
+        message: `Not eligible: Minimum CGPA required is ${drive.eligibility.minCgpa} (Your CGPA: ${profile.cgpa}).`
+      });
+    }
 
-    if (!meetsCgpa || !meetsBacklogs || !meetsBranch) {
-      return res.status(403).json({ message: 'You do not meet the eligibility criteria for this drive.' });
+    if (profile.activeBacklogs > drive.eligibility.maxBacklogs) {
+      return res.status(403).json({
+        message: `Not eligible: Maximum allowed backlogs is ${drive.eligibility.maxBacklogs} (Your backlogs: ${profile.activeBacklogs}).`
+      });
+    }
+
+    const allowedBranches = (drive.eligibility.allowedBranches || []).map(b => b.trim().toLowerCase());
+    const studentBranch = (profile.branch || '').trim().toLowerCase();
+
+    if (!allowedBranches.includes(studentBranch)) {
+      return res.status(403).json({
+        message: `Not eligible: Your branch (${profile.branch}) is not in the allowed branches (${drive.eligibility.allowedBranches.join(', ')}).`
+      });
     }
 
     // 4. Check for existing application
@@ -54,7 +66,6 @@ const applyForJob = async (req, res) => {
   }
 };
 
-
 const getMyApplications = async (req, res) => {
   try {
     const profile = await StudentProfile.findOne({ userId: req.user._id });
@@ -74,7 +85,6 @@ const getMyApplications = async (req, res) => {
   }
 };
 
-
 const getApplicationsByDrive = async (req, res) => {
   try {
     const applications = await Application.find({ driveId: req.params.driveId })
@@ -86,7 +96,6 @@ const getApplicationsByDrive = async (req, res) => {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };
-
 
 const updateApplicationStatus = async (req, res) => {
   try {

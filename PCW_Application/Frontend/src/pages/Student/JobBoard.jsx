@@ -32,21 +32,21 @@ const JobBoard = () => {
   };
 
   const handleApply = async () => {
-    if (!selectedJob) return;
-    setApplying(true);
-    try {
-      await api.post("/applications", { jobDriveId: selectedJob._id });
-      alert("Successfully applied to " + selectedJob.companyId?.companyName);
-      setIsModalOpen(false);
-    } catch (err) {
-      alert(
-        err.response?.data?.message ||
-          "Failed to apply. Check your eligibility or if you already applied.",
-      );
-    } finally {
-      setApplying(false);
-    }
-  };
+  if (!selectedJob) return;
+  setApplying(true);
+  try {
+    await api.post(`/applications/drive/${selectedJob._id}`);
+    alert("Successfully applied to " + selectedJob.companyId?.companyName);
+    setIsModalOpen(false);
+  } catch (err) {
+    alert(
+      err.response?.data?.message ||
+        "Failed to apply. Check your eligibility or if you already applied.",
+    );
+  } finally {
+    setApplying(false);
+  }
+};
 
   if (loading) return <div>Loading opportunities...</div>;
   if (error) return <div className="error-message">{error}</div>;
