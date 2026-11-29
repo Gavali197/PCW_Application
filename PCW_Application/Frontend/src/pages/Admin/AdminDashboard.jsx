@@ -3,6 +3,7 @@ import { AuthContext } from '../../context/AuthContext';
 import api from '../../API/axios'; 
 
 import Sidebar from '../../components/Sidebar'; // The new modular sidebar
+import SystemOverview from './SystemOverview';
 import ManageCommittee from '../committee/ManageCommittee';
 import AuditLogs from './AuditLogs';
 import Settings from '../common/Settings'; // The new settings page
@@ -60,12 +61,7 @@ const AdminDashboard = () => {
         </header>
         
         <div className="content-body">
-          {activeTab === 'analytics' && (
-            <div className="card">
-              <h3>Welcome to the HOD Dashboard</h3>
-              <p>System analytics (Placement %, Total Drives, Active Students) will appear here.</p>
-            </div>
-          )}
+         {activeTab === 'analytics' && <SystemOverview />}
           {activeTab === 'committee' && <ManageCommittee />}
           {activeTab === 'logs' && <AuditLogs />}
           {activeTab === 'settings' && <Settings />}

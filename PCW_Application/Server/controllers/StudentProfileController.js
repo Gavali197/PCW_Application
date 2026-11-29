@@ -2,6 +2,7 @@ const StudentProfile = require('../models/StudentProfile');
 const AuditLog = require('../models/AuditLog');
 const User = require('../models/User'); // Add this line
 const Application = require("../models/Application")
+const Notification = require('../models/Notification');
 
 const upsertProfile = async (req, res) => {
   try {

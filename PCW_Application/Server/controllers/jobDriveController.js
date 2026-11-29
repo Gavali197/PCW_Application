@@ -1,5 +1,7 @@
 const JobDrive = require('../models/JobDrive');
 const Company = require('../models/Company'); 
+const User = require('../models/User');
+const Notification = require('../models/Notification');
 
 const createJobDrive = async (req, res) => {
   try {
@@ -17,17 +19,19 @@ const createJobDrive = async (req, res) => {
     });
 
 // TRIGGER NOTIFICATION TO ALL STUDENTS
+  // TRIGGER NOTIFICATION TO ALL STUDENTS
   const allStudents = await User.find({ role: 'Student', isActive: true });
-  
-  const notifications = allStudents.map(student => ({
-    userId: student._id,
-    title: 'New Placement Drive',
-    message: `A new role for ${jobRole} has been posted! Check your Job Board.`,
-    type: 'Job'
-  }));
 
-  // Insert them all at once (highly efficient)
-  await Notification.insertMany(notifications);
+  if (allStudents.length > 0) {
+    const notifications = allStudents.map(student => ({
+      userId: student._id,
+      title: 'New Placement Drive',
+      message: `A new role for ${jobRole} has been posted! Check your Job Board.`,
+      type: 'Job'
+    }));
+
+    await Notification.insertMany(notifications);
+  }
 
     res.status(201).json(jobDrive);
   } catch (error) {
