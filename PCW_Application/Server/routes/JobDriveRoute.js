@@ -4,7 +4,9 @@ const {
   createJobDrive, 
   getAllJobDrives, 
   getJobDriveById, 
-  addInterviewSchedule 
+  addInterviewSchedule ,
+  deleteJobDrive, 
+  updateJobDrive
 } = require('../controllers/jobDriveController');
 const { protect, authorizeRoles } = require('../Middleware/authMiddleware');
 
