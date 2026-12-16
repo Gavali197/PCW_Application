@@ -2,6 +2,7 @@ const JobDrive = require('../models/JobDrive');
 const Company = require('../models/Company'); 
 const User = require('../models/User');
 const Notification = require('../models/Notification');
+const Application = require('../models/Application');
 
 const createJobDrive = async (req, res) => {
   try {

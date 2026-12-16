@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { upsertProfile, getMyProfile, verifyProfile, getAllProfiles, getStudentSummary } = require('../controllers/StudentProfileController');
+const { upsertProfile, getMyProfile, verifyProfile, getAllProfiles, getStudentSummary, deleteStudentByAdmin, getStudentFullDetails, updateStudentByAdmin } = require('../controllers/StudentProfileController');
 const { protect, authorizeRoles } = require('../Middleware/authMiddleware');
 
 // Student Routes
