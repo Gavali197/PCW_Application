@@ -9,6 +9,7 @@ import ManageCompanies from './ManageCompanies';
 import ApplicantTracking from './ApplicantTracking'; 
 import Settings from '../common/Settings'; // The new settings page
 import '../student/Dashboard.css'; 
+import DiscussionForum from '../common/DiscussionForum';
 
 const CommitteeDashboard = () => {
   const { logout } = useContext(AuthContext);
@@ -34,6 +35,7 @@ const CommitteeDashboard = () => {
     { id: 'createJob', label: 'Post Job Drive', icon: '📢' },
     { id: 'tracking', label: 'Applicant Tracking', icon: '📊' },
     { id: 'verify', label: 'Verify Students', icon: '✅' },
+    { id: 'discussions', label: 'Discussion & Blogs', icon: '💬' },
     { id: 'settings', label: 'Account Settings', icon: '⚙️' }
   ];
 
@@ -55,6 +57,7 @@ const CommitteeDashboard = () => {
         <header className="content-header" style={{ marginBottom: '25px', borderBottom: '2px solid #e2e8f0', paddingBottom: '15px' }}>
           <h1 style={{ margin: 0, color: '#0f172a', fontSize: '24px' }}>
             {activeTab === 'companies' && 'Manage Recruiting Companies'}
+            {activeTab === 'discussions' && 'Interview Experiences & Discussions'}
             {activeTab === 'createJob' && 'Create New Job Drive'}
             {activeTab === 'tracking' && 'Track Job Applications'}
             {activeTab === 'verify' && 'Student Profile Verification'}
@@ -64,6 +67,7 @@ const CommitteeDashboard = () => {
         
         <div className="content-body">
           {activeTab === 'companies' && <ManageCompanies />}
+          {activeTab === 'discussions' && <DiscussionForum />}
           {activeTab === 'createJob' && <CreateJobDrive />}
           {activeTab === 'tracking' && <ApplicantTracking />}
           {activeTab === 'verify' && <VerifyStudents />}

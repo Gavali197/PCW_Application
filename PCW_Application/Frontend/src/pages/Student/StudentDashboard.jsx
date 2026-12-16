@@ -8,6 +8,7 @@ import JobBoard from './JobBoard';
 import MyApplications from './MyApplications';
 import Settings from '../common/Settings';
 import './Dashboard.css';
+import DiscussionForum from '../common/DiscussionForum';
 
 const StudentDashboard = () => {
   const { logout } = useContext(AuthContext);
@@ -31,6 +32,7 @@ const StudentDashboard = () => {
     { id: 'profile', label: 'My Profile', icon: '👤' },
     { id: 'jobs', label: 'Job Board', icon: '💼' },
     { id: 'applications', label: 'My Applications', icon: '📄' },
+    { id: 'discussions', label: 'Discussion & Blogs', icon: '💬' },
     { id: 'settings', label: 'Account Settings', icon: '⚙️' }
   ];
 
@@ -54,6 +56,7 @@ const StudentDashboard = () => {
             {activeTab === 'profile' && 'Profile Status'}
             {activeTab === 'jobs' && 'Job Board'}
             {activeTab === 'applications' && 'My Applications'}
+            {activeTab === 'discussions' && 'Interview Experiences & Discussions'}
             {activeTab === 'settings' && 'Profile & Security Settings'}
           </h1>
         </header>
@@ -62,6 +65,7 @@ const StudentDashboard = () => {
           {activeTab === 'profile' && <ProfileView />}
           {activeTab === 'jobs' && <JobBoard />}
           {activeTab === 'applications' && <MyApplications />}
+          {activeTab === 'discussions' && <DiscussionForum />}
           {activeTab === 'settings' && <Settings />}
         </div>
       </main>

@@ -11,6 +11,7 @@ import "../student/Dashboard.css";
 import "./Admin.css";
 import ManageJobs from "../Admin/ManageJob";
 import ManageStudents from "../Admin/ManageStudents";
+import DiscussionForum from '../common/DiscussionForum';
 
 const AdminDashboard = () => {
   const { logout } = useContext(AuthContext);
@@ -33,6 +34,7 @@ const AdminDashboard = () => {
   // Define the Super Admin specific menu
   const menuItems = [
     { id: "analytics", label: "System Overview", icon: "📈" },
+    { id: 'discussions', label: 'Discussion & Blogs', icon: '💬' },
     { id: "jobs", label: "Manage Jobs", icon: "💼" },
     { id: "students", label: "Manage Students", icon: "🎓" },
     { id: "committee", label: "Manage Committee", icon: "👥" },
@@ -72,6 +74,7 @@ const AdminDashboard = () => {
         >
           <h1 style={{ margin: 0, color: "#0f172a", fontSize: "24px" }}>
             {activeTab === "analytics" && "System Overview & Analytics"}
+            {activeTab === 'discussions' && 'Interview Experiences & Discussions'}
             {activeTab === "committee" && "Committee Management"}
             {activeTab === "jobs" && "Manage All Job Drives"}
             {activeTab === "students" && "Student Directory & Applications"}
@@ -82,6 +85,7 @@ const AdminDashboard = () => {
 
         <div className="content-body">
           {activeTab === "analytics" && <SystemOverview />}
+          {activeTab === 'discussions' && <DiscussionForum />}
           {activeTab === "committee" && <ManageCommittee />}
           {activeTab === "jobs" && <ManageJobs />}
           {activeTab === "students" && <ManageStudents />}

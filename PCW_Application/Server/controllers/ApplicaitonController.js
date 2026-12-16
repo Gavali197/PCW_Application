@@ -88,7 +88,14 @@ const getMyApplications = async (req, res) => {
 const getApplicationsByDrive = async (req, res) => {
   try {
     const applications = await Application.find({ driveId: req.params.driveId })
-      .populate('profileId', 'enrollmentNo branch cgpa resumeUrl userId')
+      .populate({
+        path: 'profileId',
+        select: 'enrollmentNo branch address tenthMarks twelfthMarks cgpa lastSemCgpa activeBacklogs resumeUrl userId',
+        populate: {
+          path: 'userId',
+          select: 'fullName phone email'
+        }
+      })
       .sort({ appliedOn: -1 });
 
     res.json(applications);
