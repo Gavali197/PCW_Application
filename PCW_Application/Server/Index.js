@@ -41,6 +41,7 @@ const applicationRoutes = require("./routes/ApplicationRoute");
 const notification = require("./routes/NotificationRoute");
 const analyticsRoutes = require("./routes/analyticsRoutes");
 const settingsRoutes = require('./routes/settingsRoute');
+const experienceRoutes = require("./routes/experienceRoutes");
 
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/profiles", profileRoute);
@@ -50,6 +51,7 @@ app.use("/api/v1/auditLogs", auditLogRoutes);
 app.use("/api/v1/applications", applicationRoutes);
 app.use("/api/v1/notifications", notification);
 app.use('/api/v1/settings', settingsRoutes);
+app.use("/api/v1/experiences", experienceRoutes);
 // Mount the route
 app.use("/api/v1/analytics", analyticsRoutes)
 

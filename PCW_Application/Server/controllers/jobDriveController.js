@@ -1,37 +1,49 @@
 const JobDrive = require('../models/JobDrive');
-const Company = require('../models/Company'); 
+const Company = require('../models/Company');
 const User = require('../models/User');
 const Notification = require('../models/Notification');
 
 const createJobDrive = async (req, res) => {
   try {
-    // ADDED: extracted 'description' from the request body
-    const { companyId, jobRole, ctc, eligibility, deadline, description } = req.body;
-
-    const jobDrive = await JobDrive.create({
-      createdBy: req.user._id, // This links the committee member
+    const {
       companyId,
       jobRole,
+      roleCategory,
+      jobType,
       ctc,
       eligibility,
       deadline,
-      description // ADDED: save the description to the database
+      description,
+      selectionRounds
+    } = req.body;
+
+    const jobDrive = await JobDrive.create({
+      createdBy: req.user._id,
+      postedBy: req.user._id,
+      companyId,
+      jobRole,
+      roleCategory,
+      jobType,
+      ctc,
+      eligibility,
+      deadline,
+      description,
+      selectionRounds: Array.isArray(selectionRounds) ? selectionRounds : []
     });
 
-// TRIGGER NOTIFICATION TO ALL STUDENTS
-  // TRIGGER NOTIFICATION TO ALL STUDENTS
-  const allStudents = await User.find({ role: 'Student', isActive: true });
+    // TRIGGER NOTIFICATION TO ALL STUDENTS
+    const allStudents = await User.find({ role: 'Student', isActive: true });
 
-  if (allStudents.length > 0) {
-    const notifications = allStudents.map(student => ({
-      userId: student._id,
-      title: 'New Placement Drive',
-      message: `A new role for ${jobRole} has been posted! Check your Job Board.`,
-      type: 'Job'
-    }));
+    if (allStudents.length > 0) {
+      const notifications = allStudents.map(student => ({
+        userId: student._id,
+        title: 'New Placement Drive',
+        message: `A new role for ${jobRole} has been posted! Check your Job Board.`,
+        type: 'Job'
+      }));
 
-    await Notification.insertMany(notifications);
-  }
+      await Notification.insertMany(notifications);
+    }
 
     res.status(201).json(jobDrive);
   } catch (error) {
@@ -43,9 +55,8 @@ const getAllJobDrives = async (req, res) => {
   try {
     const drives = await JobDrive.find()
       .populate('companyId', 'companyName')
-      // ADDED: Populate the committee member's details so the student can see who posted it
-      .populate('createdBy', 'fullName email phone') 
-      .sort({ createdAt: -1 }); // Newest first
+      .populate('createdBy', 'fullName email phone')
+      .sort({ createdAt: -1 });
 
     res.json(drives);
   } catch (error) {
@@ -57,7 +68,6 @@ const getJobDriveById = async (req, res) => {
   try {
     const drive = await JobDrive.findById(req.params.id)
       .populate('companyId', 'companyName hrContactName')
-      // ADDED: Populate here as well for consistency
       .populate('createdBy', 'fullName email phone');
 
     if (!drive) {

@@ -1,21 +1,28 @@
 import React, { useState, useContext, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
-import api from '../../API/axios'; 
+import api from '../../API/axios';
 
-import Sidebar from '../../Components/Sidebar'; // The new modular sidebar
+import Sidebar from '../../Components/Sidebar.jsx';
 import VerifyStudents from './VerifyStudents';
 import CreateJobDrive from './CreateJobDrive';
 import ManageCompanies from './ManageCompanies';
-import ApplicantTracking from './ApplicantTracking'; 
-import Settings from '../common/Settings'; // The new settings page
-import '../student/Dashboard.css'; 
+import ApplicantTracking from './ApplicantTracking';
+import Settings from '../common/Settings';
+import '../student/Dashboard.css';
 
 const CommitteeDashboard = () => {
   const { logout } = useContext(AuthContext);
-  const [activeTab, setActiveTab] = useState('tracking');
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState(location.state?.activeTab || 'tracking');
   const [userDetails, setUserDetails] = useState(null);
 
-  // Fetch detailed user settings for the sidebar widget (Profile Pic & Name)
+  useEffect(() => {
+    if (location.state?.activeTab) {
+      setActiveTab(location.state.activeTab);
+    }
+  }, [location.state]);
+
   useEffect(() => {
     const fetchUser = async () => {
       try {
@@ -28,7 +35,6 @@ const CommitteeDashboard = () => {
     fetchUser();
   }, []);
 
-  // Define the menu structure
   const menuItems = [
     { id: 'companies', label: 'Company Directory', icon: '🏢' },
     { id: 'createJob', label: 'Post Job Drive', icon: '📢' },
@@ -39,9 +45,7 @@ const CommitteeDashboard = () => {
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#f1f5f9' }}>
-      
-      {/* THE NEW MODULAR SIDEBAR */}
-      <Sidebar 
+      <Sidebar
         role="Committee"
         menuItems={menuItems}
         activeTab={activeTab}
@@ -50,7 +54,6 @@ const CommitteeDashboard = () => {
         onLogout={logout}
       />
 
-      {/* MAIN CONTENT AREA */}
       <main style={{ flex: 1, padding: '30px', height: '100vh', overflowY: 'auto' }}>
         <header className="content-header" style={{ marginBottom: '25px', borderBottom: '2px solid #e2e8f0', paddingBottom: '15px' }}>
           <h1 style={{ margin: 0, color: '#0f172a', fontSize: '24px' }}>
@@ -61,7 +64,7 @@ const CommitteeDashboard = () => {
             {activeTab === 'settings' && 'Profile & Security Settings'}
           </h1>
         </header>
-        
+
         <div className="content-body">
           {activeTab === 'companies' && <ManageCompanies />}
           {activeTab === 'createJob' && <CreateJobDrive />}

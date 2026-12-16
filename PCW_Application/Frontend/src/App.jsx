@@ -10,6 +10,8 @@ import Register from './pages/Register';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import CommitteeDashboard from './pages/committee/CommitteeDashboard';
 import StudentDashboard from './pages/Student/StudentDashboard';
+import JobDriveDetails from "./pages/Student/JobDriveDetails";
+import ShareExperience from "./pages/Student/ShareExperience";
 
 function App() {
   return (
@@ -18,43 +20,67 @@ function App() {
         <Routes>
           {/* Public Route */}
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} /> {/* NEW */}
+          <Route path="/register" element={<Register />} />
           <Route path="/" element={<Navigate to="/login" replace />} />
 
           {/* ----------------- TIER 3: STUDENT ROUTES ----------------- */}
-          <Route 
-            path="/student-dashboard" 
+          <Route
+            path="/student-dashboard"
             element={
               <ProtectedRoute>
                 <RoleRoute allowedRoles={['Student']}>
-                  <StudentDashboard /> {/* Replaced the <div> placeholder */}
+                  <StudentDashboard />
                 </RoleRoute>
               </ProtectedRoute>
-            } 
+            }
+          />
+
+          {/* NEW: Dynamic Drive Details Page */}
+          <Route
+            path="/drives/:id"
+            element={
+              <ProtectedRoute>
+                <RoleRoute allowedRoles={['Student', 'Committee', 'SuperAdmin']}>
+                  <JobDriveDetails />
+                </RoleRoute>
+              </ProtectedRoute>
+            }
+          />
+
+          {/* NEW: Past Student Experience Form */}
+          <Route
+            path="/experiences/new"
+            element={
+              <ProtectedRoute>
+                <RoleRoute allowedRoles={['Student']}>
+                  <ShareExperience />
+                </RoleRoute>
+              </ProtectedRoute>
+            }
           />
 
           {/* ----------------- TIER 2: COMMITTEE ROUTES ----------------- */}
-          <Route 
-            path="/committee-dashboard" 
+          <Route
+            path="/committee-dashboard"
             element={
               <ProtectedRoute>
                 <RoleRoute allowedRoles={['Committee', 'SuperAdmin']}>
-                  <CommitteeDashboard /> {/* Replaced the <div> placeholder */}
+                  <CommitteeDashboard />
                 </RoleRoute>
               </ProtectedRoute>
-            } 
+            }
           />
 
           {/* ----------------- TIER 1: SUPER ADMIN ROUTES ----------------- */}
-          <Route 
-            path="/admin-dashboard" 
+          <Route
+            path="/admin-dashboard"
             element={
               <ProtectedRoute>
                 <RoleRoute allowedRoles={['SuperAdmin']}>
-                  <AdminDashboard /> {/* Replaced the <div> placeholder */}
+                  <AdminDashboard />
                 </RoleRoute>
               </ProtectedRoute>
-            } 
+            }
           />
         </Routes>
       </Router>

@@ -1,9 +1,10 @@
 import React, { useState, useContext, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import api from '../../API/axios';
 
-import Sidebar from '../../components/Sidebar';
-import ProfileView from './ProfileView'; // Keep your existing profile component import
+import Sidebar from '../../Components/Sidebar';
+import ProfileView from './ProfileView';
 import JobBoard from './JobBoard';
 import MyApplications from './MyApplications';
 import Settings from '../common/Settings';
@@ -11,8 +12,15 @@ import './Dashboard.css';
 
 const StudentDashboard = () => {
   const { logout } = useContext(AuthContext);
-  const [activeTab, setActiveTab] = useState('profile');
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState(location.state?.activeTab || 'profile');
   const [userDetails, setUserDetails] = useState(null);
+
+  useEffect(() => {
+    if (location.state?.activeTab) {
+      setActiveTab(location.state.activeTab);
+    }
+  }, [location.state]);
 
   // Fetch user info (fullName, email, profilePicUrl) for the Sidebar widget
   useEffect(() => {
