@@ -43,10 +43,9 @@ const createJobDrive = async (req, res) => {
 const getAllJobDrives = async (req, res) => {
   try {
     const drives = await JobDrive.find()
-      .populate('companyId', 'companyName')
-      // ADDED: Populate the committee member's details so the student can see who posted it
-      .populate('createdBy', 'fullName email phone') 
-      .sort({ createdAt: -1 }); // Newest first
+      .populate('companyId') // Populates companyName, hrContactName, hrPhone, etc.
+      .populate('createdBy', 'fullName email phone')
+      .sort({ createdAt: -1 });
 
     res.json(drives);
   } catch (error) {

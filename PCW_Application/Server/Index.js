@@ -4,6 +4,7 @@ const Session = require("express-session");
 const cors = require("cors");
 const path = require('path');
 require("dotenv").config();
+const discussionRoute = require('./routes/discussionRoute');
 
 const app = express();
 const PORT = process.env.PORT || 3030;
@@ -54,6 +55,7 @@ app.use("/api/v1/notifications", notification);
 app.use('/api/v1/settings', settingsRoutes);
 // Mount the route
 app.use("/api/v1/analytics", analyticsRoutes)
+app.use('/api/v1/discussions', discussionRoute);
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
