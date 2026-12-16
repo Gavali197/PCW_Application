@@ -6,44 +6,98 @@ const Notification = require('../models/Notification');
 
 const upsertProfile = async (req, res) => {
   try {
-    const { enrollmentNo, branch, cgpa, activeBacklogs, resumeUrl } = req.body;
+    const {
+      fullName,
+      phone,
+      address,
+      enrollmentNo,
+      collegeName,
+      highestEducation,
+      branch,
+      tenthMarks,
+      twelfthMarks,
+      cgpa,
+      lastSemCgpa,
+      activeBacklogs,
+      resumeUrl,
+      hasInternship,
+      internshipCompany,
+      internshipDuration
+    } = req.body;
+
+    // 1. Update User model fields (fullName, phone, and uploaded profilePic)
+    const userUpdates = {};
+    if (fullName) userUpdates.fullName = fullName;
+    if (phone) userUpdates.phone = phone;
+    if (req.file) {
+      userUpdates.profilePicUrl = `${req.protocol}://${req.get('host')}/uploads/profiles/${req.file.filename}`;
+    }
+    if (Object.keys(userUpdates).length > 0) {
+      await User.findByIdAndUpdate(req.user._id, userUpdates);
+    }
+
+    // Convert FormData strings to proper types
+    const numCgpa = cgpa !== undefined && cgpa !== '' ? Number(cgpa) : undefined;
+    const numLastSemCgpa = lastSemCgpa !== undefined && lastSemCgpa !== '' ? Number(lastSemCgpa) : undefined;
+    const numBacklogs = activeBacklogs !== undefined && activeBacklogs !== '' ? Number(activeBacklogs) : undefined;
+    const internshipCompleted = hasInternship === true || hasInternship === 'true';
+
+    const internshipObj = {
+      hasCompleted: internshipCompleted,
+      companyName: internshipCompleted ? (internshipCompany || '') : '',
+      duration: internshipCompleted ? (internshipDuration || '') : ''
+    };
 
     let profile = await StudentProfile.findOne({ userId: req.user._id });
 
     if (profile) {
-      // 1. Check if the critical academic data changed
-      const academicDataChanged = (cgpa !== profile.cgpa || activeBacklogs !== profile.activeBacklogs);
+      const academicDataChanged =
+        (numCgpa !== undefined && numCgpa !== profile.cgpa) ||
+        (numBacklogs !== undefined && numBacklogs !== profile.activeBacklogs);
 
-      // 2. Update the fields
       profile.enrollmentNo = enrollmentNo || profile.enrollmentNo;
       profile.branch = branch || profile.branch;
+      profile.collegeName = collegeName || profile.collegeName;
+      profile.highestEducation = highestEducation || profile.highestEducation;
+      profile.address = address || profile.address;
+      profile.tenthMarks = tenthMarks || profile.tenthMarks;
+      profile.twelfthMarks = twelfthMarks || profile.twelfthMarks;
       profile.resumeUrl = resumeUrl || profile.resumeUrl;
-      profile.cgpa = cgpa !== undefined ? cgpa : profile.cgpa;
-      profile.activeBacklogs = activeBacklogs !== undefined ? activeBacklogs : profile.activeBacklogs;
+      profile.cgpa = numCgpa !== undefined ? numCgpa : profile.cgpa;
+      profile.lastSemCgpa = numLastSemCgpa !== undefined ? numLastSemCgpa : profile.lastSemCgpa;
+      profile.activeBacklogs = numBacklogs !== undefined ? numBacklogs : profile.activeBacklogs;
+      profile.internship = internshipObj;
 
-      // 3. THE FIX: Reset to 'Pending' if they were previously Rejected OR if they changed their grades
       if (profile.verificationStatus === 'Rejected' || academicDataChanged) {
         profile.verificationStatus = 'Pending';
       }
 
       const updatedProfile = await profile.save();
-      return res.json(updatedProfile);
+      const populated = await updatedProfile.populate('userId', 'fullName email phone profilePicUrl isActive');
+      return res.json(populated);
     }
 
     profile = await StudentProfile.create({
       userId: req.user._id,
       enrollmentNo,
       branch,
-      cgpa,
-      activeBacklogs,
+      collegeName,
+      highestEducation,
+      address,
+      tenthMarks,
+      twelfthMarks,
+      cgpa: numCgpa,
+      lastSemCgpa: numLastSemCgpa,
+      activeBacklogs: numBacklogs,
       resumeUrl,
+      internship: internshipObj,
       verificationStatus: 'Pending',
       isPlaced: false
     });
 
-    res.status(201).json(profile);
+    const populated = await profile.populate('userId', 'fullName email phone profilePicUrl isActive');
+    res.status(201).json(populated);
   } catch (error) {
-
     if (error.code === 11000) {
       return res.status(400).json({ message: 'Enrollment Number already exists' });
     }
@@ -54,7 +108,7 @@ const upsertProfile = async (req, res) => {
 const getMyProfile = async (req, res) => {
   try {
     const profile = await StudentProfile.findOne({ userId: req.user._id })
-      .populate('userId', 'email isActive');
+      .populate('userId', 'fullName email phone profilePicUrl isActive');
 
     if (!profile) {
       return res.status(404).json({ message: 'Profile not found' });
@@ -65,7 +119,6 @@ const getMyProfile = async (req, res) => {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };
-
 
 const verifyProfile = async (req, res) => {
   try {
@@ -112,7 +165,7 @@ const verifyProfile = async (req, res) => {
 const getAllProfiles = async (req, res) => {
   try {
     const profiles = await StudentProfile.find()
-      .populate('userId', 'email')
+      .populate('userId', 'fullName email phone profilePicUrl')
       .sort({ createdAt: -1 });
     res.json(profiles);
   } catch (error) {

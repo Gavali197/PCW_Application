@@ -6,11 +6,11 @@ const Application = require('../models/Application');
 
 const createJobDrive = async (req, res) => {
   try {
-    // ADDED: extracted 'description' from the request body
+    
     const { companyId, jobRole, ctc, eligibility, deadline, description } = req.body;
 
     const jobDrive = await JobDrive.create({
-      createdBy: req.user._id, // This links the committee member
+      createdBy: req.user._id, 
       companyId,
       jobRole,
       ctc,
