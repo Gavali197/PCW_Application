@@ -5,8 +5,8 @@ import './Admin.css';
 const ManageStudents = () => {
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [modalMode, setModalMode] = useState(''); // 'view' | 'edit' | ''
-  const [selectedDetails, setSelectedDetails] = useState(null); // { profile, applications }
+  const [modalMode, setModalMode] = useState('');
+  const [selectedDetails, setSelectedDetails] = useState(null); 
   const [editForm, setEditForm] = useState({});
 
   const fetchStudents = async () => {
