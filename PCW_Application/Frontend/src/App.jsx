@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import ProtectedRoute from './components/ProtectedRoute';
 import RoleRoute from './components/RoleRoute';
 import Register from './pages/Register';
+import "./App.css"
 
 // 1. Import your actual dashboard components
 import AdminDashboard from './pages/admin/AdminDashboard';
