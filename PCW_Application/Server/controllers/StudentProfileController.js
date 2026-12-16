@@ -147,10 +147,75 @@ const getStudentSummary = async (req, res) => {
   }
 };
 
+// Get single student profile + all their applied jobs
+const getStudentFullDetails = async (req, res) => {
+  try {
+    const profile = await StudentProfile.findById(req.params.id)
+      .populate('userId', 'fullName email phone profilePicUrl isActive');
+
+    if (!profile) {
+      return res.status(404).json({ message: 'Student profile not found' });
+    }
+
+    const applications = await Application.find({ profileId: profile._id })
+      .populate({
+        path: 'driveId',
+        select: 'jobRole ctc deadline companyId',
+        populate: { path: 'companyId', select: 'companyName' }
+      })
+      .sort({ appliedOn: -1 });
+
+    res.json({ profile, applications });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+// Admin edit student profile
+const updateStudentByAdmin = async (req, res) => {
+  try {
+    const updatedProfile = await StudentProfile.findByIdAndUpdate(
+      req.params.id,
+      { $set: req.body },
+      { new: true, runValidators: true }
+    ).populate('userId', 'fullName email phone');
+
+    if (!updatedProfile) {
+      return res.status(404).json({ message: 'Student profile not found' });
+    }
+    res.json(updatedProfile);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+// Admin delete student profile, applications, and user account
+const deleteStudentByAdmin = async (req, res) => {
+  try {
+    const profile = await StudentProfile.findById(req.params.id);
+    if (!profile) {
+      return res.status(404).json({ message: 'Student profile not found' });
+    }
+
+    await Application.deleteMany({ profileId: profile._id });
+    if (profile.userId) {
+      await User.findByIdAndDelete(profile.userId);
+    }
+    await profile.deleteOne();
+
+    res.json({ message: 'Student account, profile, and applications deleted' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
 module.exports = {
   upsertProfile,
   getMyProfile,
   verifyProfile,
   getAllProfiles,
-  getStudentSummary
+  getStudentSummary,
+  getStudentFullDetails,
+  updateStudentByAdmin,
+  deleteStudentByAdmin
 };

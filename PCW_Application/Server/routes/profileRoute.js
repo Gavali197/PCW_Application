@@ -12,5 +12,8 @@ router.get('/', protect, authorizeRoles('Committee', 'SuperAdmin'), getAllProfil
 router.get('/:id/summary', protect, authorizeRoles('SuperAdmin', 'Committee'), getStudentSummary);
 router.put('/:id/verify', protect, authorizeRoles('Committee', 'SuperAdmin'), verifyProfile);
 
+router.get('/:id/details', protect, authorizeRoles('SuperAdmin', 'Committee'), getStudentFullDetails);
+router.put('/:id', protect, authorizeRoles('SuperAdmin'), updateStudentByAdmin);
+router.delete('/:id', protect, authorizeRoles('SuperAdmin'), deleteStudentByAdmin);
 
 module.exports = router;

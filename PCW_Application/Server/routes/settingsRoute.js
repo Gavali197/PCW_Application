@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const { getSettings, updateSettings } = require('../controllers/settingsController');
-const { protect } = require('../Middleware/authMiddleware'); // Adjust path to your auth middleware if needed
+const { protect } = require('../Middleware/authMiddleware');
+const upload = require('../Middleware/uploadMiddleware');
 
-// These will handle GET and PUT requests to /api/v1/settings
 router.get('/', protect, getSettings);
-router.put('/', protect, updateSettings);
+router.put('/', protect, upload.single('profilePic'), updateSettings);
 
 module.exports = router;

@@ -16,4 +16,7 @@ router.get('/:id', protect, getJobDriveById);
 router.post('/', protect, authorizeRoles('Committee', 'SuperAdmin'), createJobDrive);
 router.post('/:id/schedules', protect, authorizeRoles('Committee', 'SuperAdmin'), addInterviewSchedule);
 
+router.put('/:id', protect, authorizeRoles('SuperAdmin', 'Committee'), updateJobDrive);
+router.delete('/:id', protect, authorizeRoles('SuperAdmin'), deleteJobDrive);
+
 module.exports = router;

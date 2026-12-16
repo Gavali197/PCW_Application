@@ -98,9 +98,45 @@ const addInterviewSchedule = async (req, res) => {
   }
 };
 
+const updateJobDrive = async (req, res) => {
+  try {
+    const updatedJob = await JobDrive.findByIdAndUpdate(
+      req.params.id,
+      { $set: req.body },
+      { new: true, runValidators: true }
+    ).populate('companyId', 'companyName');
+
+    if (!updatedJob) {
+      return res.status(404).json({ message: 'Job Drive not found' });
+    }
+    res.json(updatedJob);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+const deleteJobDrive = async (req, res) => {
+  try {
+    const job = await JobDrive.findById(req.params.id);
+    if (!job) {
+      return res.status(404).json({ message: 'Job Drive not found' });
+    }
+
+    // Clean up all applications linked to this job drive
+    await Application.deleteMany({ driveId: job._id });
+    await job.deleteOne();
+
+    res.json({ message: 'Job Drive and associated applications deleted' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
 module.exports = {
   createJobDrive,
   getAllJobDrives,
   getJobDriveById,
-  addInterviewSchedule
+  addInterviewSchedule,
+  deleteJobDrive,
+  updateJobDrive
 };

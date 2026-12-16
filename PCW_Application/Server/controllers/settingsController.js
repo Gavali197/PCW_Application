@@ -42,6 +42,9 @@ const updateSettings = async (req, res) => {
       user.passwordHash = await bcrypt.hash(password, salt);
     }
     
+    if (req.file) {
+    user.profilePicUrl = `${req.protocol}://${req.get('host')}/uploads/profiles/${req.file.filename}`;
+    }
     await user.save();
 
     // 3. Update Committee-Specific Details

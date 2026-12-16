@@ -2,6 +2,7 @@ const express = require("express");
 const dbConnect = require("./utils/Db");
 const Session = require("express-session");
 const cors = require("cors");
+const path = require('path');
 require("dotenv").config();
 
 const app = express();
@@ -30,6 +31,7 @@ app.use(Session({
         sameSite: "lax"
     }
 }));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Routes
 const userRoutes = require("./routes/UserRoute");
