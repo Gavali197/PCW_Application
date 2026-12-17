@@ -62,19 +62,18 @@ Campus placement workflows often break down across scattered emails, static Goog
 
 ### 🔐 Authentication
 <p align="center">
-  <img src="./screenshots/login.png" alt="Placement System Login Page" width="85%" />
+  <img width="959" height="539" alt="Screenshot 2026-12-17 012750" src="https://github.com/user-attachments/assets/d3db0abb-36b5-4796-bdab-4551faf7073b" />
+ <img width="959" height="539" alt="Screenshot 2026-12-17 012829" src="https://github.com/user-attachments/assets/54747f5a-e8e0-4cb5-83d7-df9aa95eede6" />
 </p>
 
 ### 💼 Student Job Board & Community Forum
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./screenshots/job-board.png" alt="Student Job Board" />
+   <img width="959" height="538" alt="Screenshot 2026-12-17 013037" src="https://github.com/user-attachments/assets/1843ed59-9616-4d06-a547-ff17c9a27c22" />
+     <img width="959" height="539" alt="Screenshot 2026-12-17 013048" src="https://github.com/user-attachments/assets/dc68368d-06cc-43e2-87d8-0a02550e9841" />
+    <img width="959" height="539" alt="Screenshot 2026-12-17 013508" src="https://github.com/user-attachments/assets/9f914cec-9a29-48d8-b594-a8c01a961e77" />
       <br /><sub><b>Student Job Board</b> — Full-width drive feed, eligibility badges & quick apply</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./screenshots/discussion-forum.png" alt="Discussion and Blogs Panel" />
-      <br /><sub><b>Discussion & Blogs</b> — Announcements, interview experiences, filters & comments</sub>
     </td>
   </tr>
 </table>
@@ -83,11 +82,12 @@ Campus placement workflows often break down across scattered emails, static Goog
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./screenshots/company-directory.png" alt="Manage Recruiting Companies" />
+<img width="959" height="539" alt="Screenshot 2026-12-17 013705" src="https://github.com/user-attachments/assets/2f043260-4cb2-401f-a91e-bb01147c2397" />
+     <img width="959" height="539" alt="Screenshot 2026-12-17 012922" src="https://github.com/user-attachments/assets/060e183c-9b19-4a01-a296-f877d66014b1" />
       <br /><sub><b>Company Directory</b> — Register recruiters & HR contact details</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./screenshots/audit-logs.png" alt="System Activity Logs" />
+<img width="959" height="539" alt="Screenshot 2026-12-17 013048" src="https://github.com/user-attachments/assets/88ddbbee-7c89-42d1-949f-d8c6d5b73915" />
       <br /><sub><b>System Audit Logs</b> — Track verifications & status updates with CSV export</sub>
     </td>
   </tr>
